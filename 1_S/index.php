@@ -5,7 +5,6 @@ require_once 'Athlete.php';
 require_once 'Result.php';
 require_once 'Event.php';
 require_once 'OlympicGames.php';
-require_once 'OlympicGamesInformationPrinter.php';
 
 $athlete1 = new Athlete('Usain Bolt', 'Jamaica');
 $athlete2 = new Athlete('Michael Phelps', 'USA');
@@ -20,5 +19,4 @@ $games = new OlympicGames();
 $games->addEvent($event1);
 $games->addEvent($event2);
 
-$printer = new OlympicGamesInformationPrinter();
-$printer->printInformation($games);
+echo $games->describe();

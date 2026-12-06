@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
 
-class Event {
+require_once 'Result.php';
+
+class Event
+{
     private array $results = [];
 
     public function __construct(
@@ -9,19 +12,17 @@ class Event {
         private string $date
     ) {}
 
-    public function addResult(Result $result): void {
+    public function addResult(Result $result): void
+    {
         $this->results[] = $result;
     }
 
-    public function getName(): string {
-        return $this->name;
-    }
-
-    public function getDate(): string {
-        return $this->date;
-    }
-
-    public function getResults(): array {
-        return $this->results;
+    public function describe(): string
+    {
+        $lines = ["Event: {$this->name} on {$this->date}"];
+        foreach ($this->results as $result) {
+            $lines[] = $result->describe();
+        }
+        return implode("\n", $lines);
     }
 }
