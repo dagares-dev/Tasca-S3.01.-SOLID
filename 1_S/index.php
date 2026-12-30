@@ -19,4 +19,4 @@ $games = new OlympicGames();
 $games->addEvent($event1);
 $games->addEvent($event2);
 
-echo $games->describe();
+echo $games;

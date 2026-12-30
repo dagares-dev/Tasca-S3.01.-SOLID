@@ -12,11 +12,11 @@ class OlympicGames
         $this->events[] = $event;
     }
 
-    public function describe(): string
+    public function __toString(): string
     {
         $lines = ["Olympic Games Results:"];
         foreach ($this->events as $event) {
-            $lines[] = $event->describe();
+            $lines[] = (string) $event;
         }
         return implode("\n", $lines) . "\n";
     }

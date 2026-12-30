@@ -10,8 +10,8 @@ class Result
         private string $medal
     ) {}
 
-    public function describe(): string
+    public function __toString(): string
     {
-        return "- {$this->athlete->describe()} won {$this->medal}";
+        return "- {$this->athlete} won {$this->medal}";
     }
 }

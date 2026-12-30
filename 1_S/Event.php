@@ -17,11 +17,11 @@ class Event
         $this->results[] = $result;
     }
 
-    public function describe(): string
+    public function __toString(): string
     {
         $lines = ["Event: {$this->name} on {$this->date}"];
         foreach ($this->results as $result) {
-            $lines[] = $result->describe();
+            $lines[] = (string) $result;
         }
         return implode("\n", $lines);
     }

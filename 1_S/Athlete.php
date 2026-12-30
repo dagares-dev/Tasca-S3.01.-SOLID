@@ -8,7 +8,7 @@ class Athlete
         private string $country
     ) {}
 
-    public function describe(): string
+    public function __toString(): string
     {
         return "{$this->name} from {$this->country}";
     }
